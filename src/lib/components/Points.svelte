@@ -1,4 +1,5 @@
 <script lang="ts">
+    import {onDestroy} from 'svelte';
     import coin from '$lib/images/coin.svg'
     import {user} from "$lib/models/stores";
     import {toast} from "$lib/models/stores";
@@ -6,11 +7,13 @@
     let points: number;
     let addingPoints: boolean = false;
     let initialSubscribed: boolean = false;
+    let animationTimeout: ReturnType<typeof setTimeout> | undefined;
 
-    user.subscribe((user) => {
+    const unsubscribe = user.subscribe((user) => {
         if (user.points > points && initialSubscribed) {
             addingPoints = true;
-            setTimeout(() => {
+            clearTimeout(animationTimeout);
+            animationTimeout = setTimeout(() => {
                 addingPoints = false;
             }, 1000);
 
@@ -23,6 +26,11 @@
 
         points = user.points;
         if (points >= 0) initialSubscribed = true;
+    });
+
+    onDestroy(() => {
+        unsubscribe();
+        clearTimeout(animationTimeout);
     });
 
     export const displayHelpMessage = () => {

@@ -1,5 +1,4 @@
 <script lang="ts">
-    import {browser} from '$app/environment';
     import {onMount} from "svelte";
 
     let darkMode = false;
@@ -12,16 +11,6 @@
         darkMode ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark');
     }
 
-    if (browser) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-            if (e.matches) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-        });
-    }
-
     onMount(() => {
         const theme = localStorage.getItem('theme');
 
@@ -29,6 +18,18 @@
             document.documentElement.classList.add('dark');
             darkMode = true;
         }
+
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const handleColorSchemeChange = (e: MediaQueryListEvent) => {
+            if (e.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        };
+
+        mediaQuery.addEventListener('change', handleColorSchemeChange);
+        return () => mediaQuery.removeEventListener('change', handleColorSchemeChange);
     });
 
 </script>

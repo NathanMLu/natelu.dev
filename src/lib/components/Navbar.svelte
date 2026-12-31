@@ -18,19 +18,19 @@
 <!--<nav class="flex flex-wrap items-center justify-between px-10 py-5 text-dark sticky top-0" class:backdrop-blur-md={yPos > yMax}>-->
 <nav class="flex flex-wrap items-center justify-between px-10 py-5">
     <div class="flex items-center mr-14">
-        <a class="cursor-pointer" href="/">
+        <a class="cursor-pointer" href="/old">
 
-            <img alt="favicon" class="w-12" src="favicon.png">
+            <img alt="favicon" class="w-12" src="/favicon.png">
         </a>
     </div>
 
     <div class="hidden md:flex md:flex-grow md:items-center md:justify-center gap-10">
         <a class="text-dark dark:text-white text-lg font-semibold lowercase hover:text-dark-blue hover:dark:text-light-blue"
-           href="#about">About</a>
+           href="/old#about">About</a>
         <a class="text-dark dark:text-white text-lg font-semibold lowercase hover:text-dark-blue hover:dark:text-light-blue"
-           href="#projects">Projects</a>
+           href="/old#projects">Projects</a>
         <a class="text-dark dark:text-white text-lg font-semibold lowercase hover:text-dark-blue hover:dark:text-light-blue"
-           href="#river">Shop</a>
+           href="/old#river">Shop</a>
     </div>
 
     <div class="hidden md:block">
@@ -52,11 +52,11 @@
 {#if showHamburger}
     <div class="fixed top-0 left-0 w-screen h-screen bg-secondary dark:bg-dark z-20" on:click={toggleHamburger}>
         <div class="flex flex-col items-center justify-center h-full">
-            <a href="#about"
+            <a href="/old#about"
                class="mx-3 my-2 text-dark dark:text-white text-lg font-semibold lowercase hover:text-dark-blue">About</a>
-            <a href="#projects"
+            <a href="/old#projects"
                class="mx-3 my-2 text-dark dark:text-white text-lg font-semibold lowercase hover:text-dark-blue">Projects</a>
-            <a href="#river"
+            <a href="/old#river"
                class="mx-3 mt-2 mb-4 text-dark dark:text-white text-lg font-semibold lowercase hover:text-dark-blue">Shop</a>
             <a href="/resume">
                 <Button lowercase="true" class="bg-dark text-white dark:bg-white dark:text-dark">

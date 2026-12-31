@@ -1,18 +1,7 @@
 <script lang="ts">
     import "../app.css";
-    import "iconify-icon"
-
-    import Navbar from "$lib/components/Navbar.svelte";
-    import Footer from "$lib/components/Footer.svelte";
-    import Points from "$lib/components/Points.svelte";
-    import Spinner from "$lib/components/Spinner.svelte";
-    import {loading} from "$lib/models/stores";
-    import Toast from "$lib/components/Toast.svelte";
-    import Quiz from "$lib/components/Quiz.svelte";
-    import FloatingCoins from "$lib/components/FloatingCoins.svelte";
     import { dev } from '$app/environment';
     import { inject } from '@vercel/analytics';
-    import Toggler from "$lib/components/Toggler.svelte";
 
     inject({ mode: dev ? 'development' : 'production' });
 </script>
@@ -33,25 +22,6 @@
     <meta property="og:site_name" content="Nate Lu" />
 </svelte:head>
 
-<div class="flex flex-col min-h-screen">
-    {#if $loading === true}
-        <Spinner></Spinner>
-    {/if}
+<slot/>
 
-    <Toast/>
-    <Quiz/>
-    <Navbar/>
-    <main class="flex-grow">
-        <slot/>
-    </main>
-    <Points/>
-    <Footer/>
-<!--    <FloatingCoins/>-->
-    <Toggler/>
-</div>
-
-
-<style>
-
-</style>
 

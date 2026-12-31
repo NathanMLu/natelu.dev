@@ -4,7 +4,6 @@ import type {Toast} from "$lib/models/toast";
 import type {Quiz} from "$lib/models/quiz";
 
 export const user = writable<User>({
-    name: '',
     points: -1,
     sessionId: ''
 });

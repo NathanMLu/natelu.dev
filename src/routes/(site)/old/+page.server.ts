@@ -10,7 +10,7 @@ export const load: PageServerLoad = async (event) => {
                          FROM users
                          WHERE session_id = ${sessionId}`
     if (user.rowCount === 0) {
-        event.cookies.delete('session_id');
+        event.cookies.delete('session_id', {path: '/'});
         sessionId = undefined;
     }
 
@@ -18,12 +18,13 @@ export const load: PageServerLoad = async (event) => {
     if (!sessionId) {
         sessionId = generateSessionId();
         event.cookies.set('session_id', sessionId, {
+            path: '/',
             expires: new Date('Fri, 31 Dec 9999 23:59:59 GMT'),
         });
 
         await createUser(sessionId).catch((error) => {
             console.log(error);
-            event.cookies.delete('session_id');
+            event.cookies.delete('session_id', {path: '/'});
         });
 
         user = await sql`SELECT points

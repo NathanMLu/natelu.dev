@@ -1,33 +1,21 @@
 <script lang="ts">
-    import type {PageData} from './$types';
-    import {onMount} from "svelte";
-
-    import {user} from "$lib/models/stores";
-    import type {User} from "$lib/models/user";
-
-    import About from "$lib/components/About.svelte";
-    import Hero from "$lib/components/Hero.svelte";
-    import Skills from "$lib/components/Skills.svelte";
-    import Leadership from "$lib/components/Leadership.svelte";
-    import Projects from "$lib/components/Projects.svelte";
-    import Wait from "$lib/components/Wait.svelte";
-    import Activities from "$lib/components/Activities.svelte";
-    import River from "$lib/components/River.svelte";
-    import Contact from "$lib/components/Contact.svelte";
-
-    export let data: PageData;
-
-    onMount(async () => {
-        user.set(data.user as User);
-    });
+    import {socials} from "$lib/models/contact";
 </script>
 
-<Hero></Hero>
-<About></About>
-<Skills></Skills>
-<Leadership></Leadership>
-<Projects></Projects>
-<Wait></Wait>
-<Activities></Activities>
-<River></River>
-<Contact></Contact>
+<main class="relative min-h-screen w-full flex items-center justify-center bg-secondary dark:bg-dark text-dark dark:text-white px-6">
+    <a
+        href={socials.linkedin}
+        rel="noreferrer"
+        class="text-lg sm:text-xl font-semibold tracking-tight text-dark dark:text-white hover:text-linkedin dark:hover:text-wave-two underline underline-offset-4 decoration-dark/30 dark:decoration-white/30 hover:decoration-current transition-colors"
+    >
+        linkedin.com/in/natelumax ↗
+    </a>
+
+    <a
+        href="/old"
+        data-sveltekit-preload-data="off"
+        class="fixed bottom-2 right-2.5 text-[8px] leading-none text-dark/20 dark:text-white/20 hover:text-dark/60 dark:hover:text-white/50 transition-colors select-none"
+    >
+        old site
+    </a>
+</main>

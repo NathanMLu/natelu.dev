@@ -1,20 +1,29 @@
 <script lang="ts">
+    import {onDestroy} from 'svelte';
     import {fade} from 'svelte/transition';
 
     import coin from '$lib/images/coin.svg'
     import {congratsMessages} from "$lib/models/constants";
     import {toast} from "$lib/models/stores";
 
-    toast.subscribe((toast) => {
+    let closeTimeout: ReturnType<typeof setTimeout> | undefined;
+
+    const unsubscribe = toast.subscribe((toast) => {
         if (toast.show) {
             if (toast.message === '') {
                 toast.message = generateMsg();
             }
 
-            setTimeout(() => {
+            clearTimeout(closeTimeout);
+            closeTimeout = setTimeout(() => {
                 handleClose();
             }, 2000);
         }
+    });
+
+    onDestroy(() => {
+        unsubscribe();
+        clearTimeout(closeTimeout);
     });
 
     const handleClose = () => {
