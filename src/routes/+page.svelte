@@ -14,7 +14,7 @@
     <a
         href="/old"
         data-sveltekit-preload-data="off"
-        class="fixed bottom-2 right-2.5 text-[8px] leading-none text-dark/20 dark:text-white/20 hover:text-dark/60 dark:hover:text-white/50 transition-colors select-none"
+        class="fixed bottom-3 right-3.5 text-[10px] leading-none text-dark/40 dark:text-white/40 hover:text-dark/80 dark:hover:text-white/80 transition-colors select-none"
     >
         old site
     </a>
